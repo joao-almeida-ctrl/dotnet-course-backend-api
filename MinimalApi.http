@@ -1,0 +1,51 @@
+@MinimalApi_HostAddress = http://localhost:5091
+
+### Get all users
+GET {{MinimalApi_HostAddress}}/users
+Accept: application/json
+
+### Get a user by ID
+GET {{MinimalApi_HostAddress}}/users/1a6c45f4-6827-4ab7-9e67-9624a1db55d1
+Accept: application/json
+
+### Get a non-existent user
+GET {{MinimalApi_HostAddress}}/users/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Create a user
+POST {{MinimalApi_HostAddress}}/users
+Content-Type: application/json
+
+{
+  "userId": "1a6c45f4-6827-4ab7-9e67-9624a1db55d1",
+  "userName": "Ada Lovelace",
+  "userAge": 36,
+  "email": "ada@example.com"
+}
+
+### Reject invalid user input
+POST {{MinimalApi_HostAddress}}/users
+Content-Type: application/json
+
+{
+  "userId": "00000000-0000-0000-0000-000000000000",
+  "userName": " ",
+  "userAge": 200,
+  "email": "not-an-email"
+}
+
+### Update a user
+PUT {{MinimalApi_HostAddress}}/users/1a6c45f4-6827-4ab7-9e67-9624a1db55d1
+Content-Type: application/json
+
+{
+  "userId": "1a6c45f4-6827-4ab7-9e67-9624a1db55d1",
+  "userName": "Ada Lovelace",
+  "userAge": 37,
+  "email": "ada@example.com"
+}
+
+### Delete a user
+DELETE {{MinimalApi_HostAddress}}/users/1a6c45f4-6827-4ab7-9e67-9624a1db55d1
+
+###
