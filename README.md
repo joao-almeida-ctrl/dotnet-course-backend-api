@@ -43,11 +43,6 @@ From the project directory, run:
 dotnet run
 ```
 
-With the default HTTP launch profile, the API is available at
-`http://localhost:5091`. In Development, open
-[`http://localhost:5091/scalar`](http://localhost:5091/scalar) to explore and
-call the API using the Scalar interface.
-
 ## User storage
 
 The application stores users in an in-memory dictionary keyed by user ID. User
