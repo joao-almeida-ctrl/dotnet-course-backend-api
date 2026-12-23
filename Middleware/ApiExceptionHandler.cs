@@ -1,6 +1,4 @@
 using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.WebUtilities;
 
 namespace MinimalApi.Middleware;
 
@@ -11,24 +9,32 @@ internal sealed class ApiExceptionHandler(ILogger<ApiExceptionHandler> logger) :
         Exception exception,
         CancellationToken cancellationToken)
     {
-        if (exception is not BadHttpRequestException badRequest ||
-            badRequest.StatusCode is < StatusCodes.Status400BadRequest or >= StatusCodes.Status500InternalServerError)
+        var statusCode = exception is BadHttpRequestException badRequest &&
+                         badRequest.StatusCode is >= StatusCodes.Status400BadRequest and < StatusCodes.Status500InternalServerError
+            ? badRequest.StatusCode
+            : StatusCodes.Status500InternalServerError;
+
+        var error = ApiErrorResponse.MessageForStatusCode(statusCode);
+        if (statusCode < StatusCodes.Status500InternalServerError)
         {
-            return false;
+            logger.LogWarning(
+                "HTTP {Method} {Path} responded with {StatusCode} after an invalid request.",
+                httpContext.Request.Method,
+                httpContext.Request.Path,
+                statusCode);
+        }
+        else
+        {
+            logger.LogError(
+                exception,
+                "HTTP {Method} {Path} responded with {StatusCode}.",
+                httpContext.Request.Method,
+                httpContext.Request.Path,
+                statusCode);
         }
 
-        logger.LogWarning(badRequest, "Rejected request with status code {StatusCode}.", badRequest.StatusCode);
-
-        httpContext.Response.StatusCode = badRequest.StatusCode;
-        httpContext.Response.ContentType = "application/problem+json";
-        await httpContext.Response.WriteAsJsonAsync(new ProblemDetails
-        {
-            Status = badRequest.StatusCode,
-            Title = ReasonPhrases.GetReasonPhrase(badRequest.StatusCode),
-            Detail = "The request could not be processed.",
-            Instance = httpContext.Request.Path
-        }, cancellationToken);
-
+        httpContext.Response.StatusCode = statusCode;
+        await httpContext.Response.WriteAsJsonAsync(new ApiErrorResponse(error), cancellationToken);
         return true;
     }
 }

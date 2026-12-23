@@ -32,3 +32,21 @@ C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\
 C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\obj\Debug\net10.0\MinimalApi.genruntimeconfig.cache
 C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\obj\Debug\net10.0\ref\MinimalApi.dll
 C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\bin\Debug\net10.0\Scalar.AspNetCore.dll
+C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
+C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\jalme\OneDrive\Área de Trabalho\src\studies\dotnet\modulo5\MinimalApi\obj\Debug\net10.0\MinimalApi.sourcelink.json
+C:\Users\jalme\AppData\Local\Temp\MinimalApiValidation\appsettings.Development.json
+C:\Users\jalme\AppData\Local\Temp\MinimalApiValidation\appsettings.json
+C:\Users\jalme\AppData\Local\Temp\MinimalApiValidation\MinimalApi.staticwebassets.endpoints.json
+C:\Users\jalme\AppData\Local\Temp\MinimalApiValidation\MinimalApi.exe
+C:\Users\jalme\AppData\Local\Temp\MinimalApiValidation\MinimalApi.deps.json
+C:\Users\jalme\AppData\Local\Temp\MinimalApiValidation\MinimalApi.runtimeconfig.json
+C:\Users\jalme\AppData\Local\Temp\MinimalApiValidation\MinimalApi.dll
+C:\Users\jalme\AppData\Local\Temp\MinimalApiValidation\MinimalApi.pdb

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Http.HttpResults;
+using MinimalApi.Middleware;
 using MinimalApi.Models;
 
 public static class UserEndpoints
@@ -10,7 +11,9 @@ public static class UserEndpoints
             .WithName("GetUsers")
             .WithSummary("Get all users")
             .WithDescription("Returns all users currently stored by the API.")
-            .Produces<UserResponse[]>();
+            .Produces<UserResponse[]>()
+            .Produces<ApiErrorResponse>(StatusCodes.Status401Unauthorized)
+            .RequireAuthorization();
 
         app.MapGet("/users/{userId:guid}",
                 Results<Ok<UserResponse>, NotFound> (Guid userId, IUserService users) =>
@@ -21,7 +24,9 @@ public static class UserEndpoints
             .WithSummary("Get a user by ID")
             .WithDescription("Returns the user with the specified ID.")
             .Produces<UserResponse>()
-            .Produces(StatusCodes.Status404NotFound);
+            .Produces<ApiErrorResponse>(StatusCodes.Status401Unauthorized)
+            .Produces<ApiErrorResponse>(StatusCodes.Status404NotFound)
+            .RequireAuthorization();
 
         app.MapPost("/users", Results<Created<UserResponse>, Conflict> (CreateUserRequest request, IUserService users) =>
                 {
@@ -34,8 +39,11 @@ public static class UserEndpoints
             .WithSummary("Create a user")
             .WithDescription("Creates a user unless its ID is already in use.")
             .Produces<UserResponse>(StatusCodes.Status201Created)
-            .ProducesValidationProblem()
-            .Produces(StatusCodes.Status409Conflict);
+            .Produces<ApiErrorResponse>(StatusCodes.Status400BadRequest)
+            .Produces<ApiErrorResponse>(StatusCodes.Status401Unauthorized)
+            .Produces<ApiErrorResponse>(StatusCodes.Status409Conflict)
+            .AddEndpointFilter<RequestValidationFilter>()
+            .RequireAuthorization();
 
         app.MapPut("/users/{userId:guid}",
                 Results<Ok<UserResponse>, NotFound, BadRequest> (Guid userId, UpdateUserRequest request, IUserService users) =>
@@ -54,9 +62,11 @@ public static class UserEndpoints
             .WithSummary("Update a user")
             .WithDescription("Replaces a user, provided the body ID matches the route ID.")
             .Produces<UserResponse>()
-            .Produces(StatusCodes.Status400BadRequest)
-            .ProducesValidationProblem()
-            .Produces(StatusCodes.Status404NotFound);
+            .Produces<ApiErrorResponse>(StatusCodes.Status400BadRequest)
+            .Produces<ApiErrorResponse>(StatusCodes.Status401Unauthorized)
+            .Produces<ApiErrorResponse>(StatusCodes.Status404NotFound)
+            .AddEndpointFilter<RequestValidationFilter>()
+            .RequireAuthorization();
 
         app.MapDelete("/users/{userId:guid}",
                 Results<NoContent, NotFound> (Guid userId, IUserService users) =>
@@ -67,7 +77,9 @@ public static class UserEndpoints
             .WithSummary("Delete a user")
             .WithDescription("Deletes the user with the specified ID.")
             .Produces(StatusCodes.Status204NoContent)
-            .Produces(StatusCodes.Status404NotFound);
+            .Produces<ApiErrorResponse>(StatusCodes.Status401Unauthorized)
+            .Produces<ApiErrorResponse>(StatusCodes.Status404NotFound)
+            .RequireAuthorization();
 
         return app;
     }

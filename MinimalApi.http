@@ -1,20 +1,37 @@
 @MinimalApi_HostAddress = http://localhost:5091
 
+### Authenticate the development mock user
+# @name login
+POST {{MinimalApi_HostAddress}}/auth/token
+Content-Type: application/json
+
+{
+  "email": "mock.user@example.com",
+  "password": "MockPassword123!"
+}
+
+###
+@accessToken = {{login.response.body.$.accessToken}}
+
 ### Get all users
 GET {{MinimalApi_HostAddress}}/users
 Accept: application/json
+Authorization: Bearer {{accessToken}}
 
 ### Get a user by ID
 GET {{MinimalApi_HostAddress}}/users/1a6c45f4-6827-4ab7-9e67-9624a1db55d1
 Accept: application/json
+Authorization: Bearer {{accessToken}}
 
 ### Get a non-existent user
 GET {{MinimalApi_HostAddress}}/users/00000000-0000-0000-0000-000000000000
 Accept: application/json
+Authorization: Bearer {{accessToken}}
 
 ### Create a user
 POST {{MinimalApi_HostAddress}}/users
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
   "userId": "1a6c45f4-6827-4ab7-9e67-9624a1db55d1",
@@ -26,6 +43,7 @@ Content-Type: application/json
 ### Reject invalid user input
 POST {{MinimalApi_HostAddress}}/users
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
   "userId": "00000000-0000-0000-0000-000000000000",
@@ -37,6 +55,7 @@ Content-Type: application/json
 ### Update a user
 PUT {{MinimalApi_HostAddress}}/users/1a6c45f4-6827-4ab7-9e67-9624a1db55d1
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
   "userId": "1a6c45f4-6827-4ab7-9e67-9624a1db55d1",
@@ -47,5 +66,6 @@ Content-Type: application/json
 
 ### Delete a user
 DELETE {{MinimalApi_HostAddress}}/users/1a6c45f4-6827-4ab7-9e67-9624a1db55d1
+Authorization: Bearer {{accessToken}}
 
 ###
